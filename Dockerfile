@@ -2,7 +2,7 @@ FROM debian:bookworm-slim AS builder
 RUN apt update
 RUN apt -y install --no-install-recommends ca-certificates build-essential git systemd autoconf automake libtool \
     libpopt-dev libconfig-dev libasound2-dev avahi-daemon libavahi-client-dev libssl-dev libsoxr-dev \
-    libplist-dev libsodium-dev libavutil-dev libpulse-dev libavcodec-dev libavformat-dev uuid-dev \
+    libplist-dev libplist-utils libsodium-dev libavutil-dev libpulse-dev libavcodec-dev libavformat-dev uuid-dev \
     squeezelite alsa-utils libgcrypt-dev xxd supervisor jq libmosquitto-dev
 RUN git clone https://github.com/mikebrady/alac.git \
      && cd alac \
