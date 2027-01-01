@@ -385,7 +385,7 @@ value=$(jq -r --arg key "$json_key" '.[$key] // empty' "$json_file")
 if [ -n "$value" ]; then
   escaped_value=$(echo "$value" | sed 's/\\//g' | sed 's/\$/\\\\$/g')
 
-  sed -i "76s/.*/        audio_backend_buffer_desired_length_in_seconds = $quoted_value;/" "$config_file"
+  sed -i "76s/.*/        audio_backend_buffer_desired_length_in_seconds = $escaped_value;/" "$config_file"
 else
   echo "Warning: Key '$json_key' not found in JSON. Skipping configuration update."
 fi

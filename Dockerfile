@@ -4,8 +4,6 @@ RUN apt -y install --no-install-recommends build-essential git systemd autoconf 
     libpopt-dev libconfig-dev libasound2-dev avahi-daemon libavahi-client-dev libssl-dev libsoxr-dev \
     libplist-dev libsodium-dev libavutil-dev libpulse-dev libavcodec-dev libavformat-dev uuid-dev \
     squeezelite alsa-utils libgcrypt-dev xxd supervisor jq libmosquitto-dev
-RUN git config --global http.sslverify false
-
 RUN git clone https://github.com/mikebrady/alac.git \
      && cd alac \
      && autoreconf -i \
